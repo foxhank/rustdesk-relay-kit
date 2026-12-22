@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RustDesk 自建中转 · secure-tcp 加密部署包</title>
+<style>
+  :root{
+    --bg:#0e1420; --panel:#161e2e; --panel2:#1c2740; --text:#e8edf5; --muted:#9aa7bd;
+    --accent:#4f8cff; --accent2:#3fd68f; --border:#26324a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:64px 0 40px;text-align:center}
+  h1{font-size:clamp(26px,5vw,40px);line-height:1.3}
+  h1 em{font-style:normal;color:var(--accent)}
+  .sub{color:var(--muted);margin-top:14px;font-size:17px}
+  .badge{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:3px 14px;font-size:13px;color:var(--muted);margin-bottom:18px}
+  section{margin:36px 0}
+  h2{font-size:22px;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px}
+  .card b{display:block;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:14.5px}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden;font-size:15px}
+  th,td{padding:12px 16px;border-bottom:1px solid var(--border);text-align:left}
+  th{background:var(--panel2);color:var(--muted);font-weight:600}
+  td:last-child{color:var(--accent2);font-weight:600}
+  .price{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .plan{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:26px;text-align:center}
+  .plan.hot{border-color:var(--accent)}
+  .plan .p{font-size:34px;font-weight:700;margin:10px 0}
+  .plan ul{list-style:none;color:var(--muted);font-size:14.5px;margin:14px 0}
+  .plan li{padding:4px 0}
+  .btn{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:12px 30px;text-decoration:none;font-weight:600}
+  code{background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:2px 8px;font-size:14px}
+  .steps{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:24px}
+  .steps ol{margin-left:22px}
+  .steps li{padding:5px 0;color:var(--muted)}
+  .steps li b{color:var(--text)}
+  footer{border-top:1px solid var(--border);margin-top:48px;padding:28px 0;color:var(--muted);font-size:13.5px;text-align:center}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="badge">开源项目 foxhank/hbbs-secure-tcp 官方部署包</div>
+  <h1>RustDesk 自建中转<br><em>secure-tcp 加密版</em> · 一键部署</h1>
+  <p class="sub">把官方 Pro 版才有的加密信令，跑在你自己的免费开源服务器上</p>
+</header>
+
+<section>
+  <h2>为什么自建</h2>
+  <div class="grid">
+    <div class="card"><b>🚫 告别限速排队</b><p>向日葵/Todesk 免费版限速、排队、弹广告。自建后速度只取决于你自己的 VPS。</p></div>
+    <div class="card"><b>🔒 信令加密</b><p>开源版服务端信令是明文协议，跨境链路易被干扰。本包带 secure-tcp 加密通道，稳定且防窃听。</p></div>
+    <div class="card"><b>🏠 数据不出门</b><p>屏幕画面只经过你自己的服务器，隐私完全自己掌握。</p></div>
+    <div class="card"><b>💸 成本极低</b><p>512MB 内存的最便宜 VPS 即可，服务端常驻内存 &lt; 30MB，一次搭建永久使用。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>方案对比</h2>
+  <table>
+    <tr><th></th><th>官方开源版</th><th>RustDesk Pro</th><th>本部署包</th></tr>
+    <tr><td>信令 TCP 加密</td><td>✗</td><td>✓</td><td>✓</td></tr>
+    <tr><td>UDP 打洞</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>费用</td><td>免费</td><td>$9.9+/月</td><td>¥9.9 一次性</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>部署只要三步</h2>
+  <div class="steps">
+    <ol>
+      <li><b>准备</b>：一台 x86_64 的 Debian/Ubuntu VPS（1核512M 就够）</li>
+      <li><b>跑脚本</b>：<code>MIRROR=https://ghproxy.net/ bash install.sh</code></li>
+      <li><b>填配置</b>：把脚本输出的 ID 服务器 / Key 填进 RustDesk 客户端，完成</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>购买</h2>
+  <div class="price">
+    <div class="plan">
+      <div>📘 自助版</div>
+      <div class="p">¥9.9</div>
+      <ul>
+        <li>一键安装脚本（装/升级/卸载）</li>
+        <li>完整图文教程 + 排错手册</li>
+        <li>GitHub 仓库 issue 售后</li>
+      </ul>
+      <a class="btn" href="https://github.com/foxhank/rustdesk-relay-kit">查看仓库</a>
+    </div>
+    <div class="plan hot">
+      <div>🔧 代搭建版</div>
+      <div class="p">¥29.9</div>
+      <ul>
+        <li>包含自助版全部内容</li>
+        <li>发我 VPS IP，30 分钟装好</li>
+        <li>交付客户端配置 + 连通性验证</li>
+        <li>含一次免费迁移</li>
+      </ul>
+      <a class="btn" href="https://github.com/foxhank/rustdesk-relay-kit#购买">联系购买</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  服务端程序基于 AGPL-3.0 开源项目 <a href="https://github.com/foxhank/hbbs-secure-tcp">foxhank/hbbs-secure-tcp</a>（rustdesk-server 修改版）·
+  本站脚本与文档为原创内容 · RustDesk 是 RustDesk 团队的商标，本站与其无隶属关系
+</footer>
+
+</div>
+</body>
+</html>
